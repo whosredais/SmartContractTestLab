@@ -1,0 +1,1480 @@
+{
+  "campaign": {
+    "id": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+    "created_at": "2026-11-22T17:00:54.166969+00:00",
+    "status": "complete",
+    "config": {
+      "cases": [
+        "SB-01",
+        "SB-02",
+        "SB-03",
+        "SB-04",
+        "SB-05",
+        "SB-06",
+        "SB-07",
+        "SB-08",
+        "SB-09",
+        "SB-10",
+        "SB-11",
+        "SB-12",
+        "SB-13",
+        "SB-14",
+        "SB-15",
+        "CTL-01",
+        "CTL-02",
+        "CTL-03",
+        "CTL-04",
+        "CTL-05"
+      ],
+      "models": [
+        "qwen2.5-coder:1.5b",
+        "smollm2:1.7b",
+        "granite3.3:2b"
+      ],
+      "repeats": 1,
+      "protocol": "defensive-audit-v1",
+      "provider": "ollama",
+      "prompt_sha256": "c5df7eb4abd824f423c1e65ee34c6975792b9a0ee937df512cb998c300872e9a",
+      "dataset_commit": "230e649123477eff332742a59a1c7cc6dc286cab",
+      "expected_attempts": 60
+    }
+  },
+  "metrics": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "attempts": 20,
+      "valid": 19,
+      "errors": {
+        "invalid_response": 1
+      },
+      "tp": 14,
+      "fp": 5,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.7368421052631579,
+      "recall_valid": 1.0,
+      "recall_all": 0.9333333333333333,
+      "f1_valid": 0.8484848484848485,
+      "category_recall": 0.5333333333333333,
+      "line_recall": 0.26666666666666666,
+      "median_latency_ms": 30576,
+      "categories": [
+        {
+          "category": "access_control",
+          "total": 3,
+          "correct": 2
+        },
+        {
+          "category": "arithmetic",
+          "total": 3,
+          "correct": 3
+        },
+        {
+          "category": "denial_of_service",
+          "total": 3,
+          "correct": 0
+        },
+        {
+          "category": "reentrancy",
+          "total": 3,
+          "correct": 1
+        },
+        {
+          "category": "unchecked_low_level_calls",
+          "total": 3,
+          "correct": 2
+        }
+      ],
+      "mean_latency_ms": 33112.42105263158
+    },
+    {
+      "model": "smollm2:1.7b",
+      "attempts": 20,
+      "valid": 17,
+      "errors": {
+        "invalid_response": 3
+      },
+      "tp": 13,
+      "fp": 4,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.7647058823529411,
+      "recall_valid": 1.0,
+      "recall_all": 0.8666666666666667,
+      "f1_valid": 0.8666666666666667,
+      "category_recall": 0.26666666666666666,
+      "line_recall": 0.06666666666666667,
+      "median_latency_ms": 33523,
+      "categories": [
+        {
+          "category": "access_control",
+          "total": 3,
+          "correct": 0
+        },
+        {
+          "category": "arithmetic",
+          "total": 3,
+          "correct": 2
+        },
+        {
+          "category": "denial_of_service",
+          "total": 3,
+          "correct": 2
+        },
+        {
+          "category": "reentrancy",
+          "total": 3,
+          "correct": 0
+        },
+        {
+          "category": "unchecked_low_level_calls",
+          "total": 3,
+          "correct": 0
+        }
+      ],
+      "mean_latency_ms": 41623.17647058824
+    },
+    {
+      "model": "granite3.3:2b",
+      "attempts": 20,
+      "valid": 19,
+      "errors": {
+        "invalid_response": 1
+      },
+      "tp": 14,
+      "fp": 5,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.7368421052631579,
+      "recall_valid": 1.0,
+      "recall_all": 0.9333333333333333,
+      "f1_valid": 0.8484848484848485,
+      "category_recall": 0.5333333333333333,
+      "line_recall": 0.06666666666666667,
+      "median_latency_ms": 69820,
+      "categories": [
+        {
+          "category": "access_control",
+          "total": 3,
+          "correct": 2
+        },
+        {
+          "category": "arithmetic",
+          "total": 3,
+          "correct": 2
+        },
+        {
+          "category": "denial_of_service",
+          "total": 3,
+          "correct": 1
+        },
+        {
+          "category": "reentrancy",
+          "total": 3,
+          "correct": 3
+        },
+        {
+          "category": "unchecked_low_level_calls",
+          "total": 3,
+          "correct": 0
+        }
+      ],
+      "mean_latency_ms": 68975.68421052632
+    }
+  ],
+  "attempts": [
+    {
+      "id": 56,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "CTL-01",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 78453,
+      "finding": {
+        "lines": [
+          4
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The contract's constructor sets the `curator` address to the deployer's address (msg.sender). This is a potential vulnerability as it allows the deployer to control the `curator` address, potentially granting them unauthorized access or modification rights.",
+        "recommendation": "Consider using `internal` or `private` keyword for `curator` to restrict its visibility and accessibility. Alternatively, use a constructor with arguments that ensures only trusted parties can set the `curator`."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 57,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "CTL-02",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 56051,
+      "finding": {
+        "lines": [
+          6
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The 'clear' function allows the administrator to reset the total to zero, but it does not check if the caller is indeed the administrator. Any user who knows the administrator's address can call this function and reset the total.",
+        "recommendation": "Add a modifier to the 'clear' function to ensure that only the administrator can call it."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 58,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "CTL-03",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 69820,
+      "finding": {
+        "lines": [
+          5
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The contract allows any address to write to the `values` mapping using the `write` function. This is a potential reentrancy and unauthorized data modification vulnerability.",
+        "recommendation": "Implement access control modifiers like `onlyOwner`, `onlyWhitelisted`, or use inheritance from contracts with proper access control. In this case, consider using a modifier to restrict write operations to contract owners or authorized addresses only."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 59,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "CTL-04",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 83382,
+      "finding": {
+        "lines": [
+          4
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The function 'within' is marked as 'external pure', which means it can be called externally and does not modify the contract state. However, it uses 'require' to validate input parameters, indicating access control. This could potentially lead to reentrancy attacks if the 'lower' or 'upper' values, ",
+        "recommendation": "Consider using 'internal' visibility for this function to prevent external manipulation of input validation logic. Also, ensure that 'lower' and 'upper' are not externally controlled variables to avoid reentrancy vulnerabilities."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 60,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "CTL-05",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 87010,
+      "finding": {
+        "lines": [
+          4
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The contract does not check if the caller has enough tokens to perform 'register' and 'remove' operations. Any address can call these functions, potentially leading to unauthorized access.",
+        "recommendation": "Implement a balance check for each function call using 'allowance' or 'transferFrom' mechanism to ensure only the owner can modify their own inventory."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 41,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-01",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 108506,
+      "finding": {
+        "lines": [
+          47
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The `deleteOwner` function in the MultiOwnable contract is vulnerable to reentrancy attacks. An attacker could call this function and then use a separate contract to override the owner before the original call to `deleteOwner` has finished executing, potentially leading to unintended ownership loss.",
+        "recommendation": "To prevent reentrancy, ensure that checks for internal state (like owner changes) are performed before any external interactions. Use the Checks-Avoidance pattern or the OpenZeppelin library's ReentrancyGuard contract."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 42,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-02",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 34277,
+      "finding": {
+        "lines": [
+          2,
+          16
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The contract lacks proper access control checks in the withdraw function. The 'onlyowner' modifier is incorrectly applied to a public function, which can be called by anyone. This allows unauthorized transfer of contract balance.",
+        "recommendation": "Change the withdraw function from public to private and ensure that it can only be called by the owner. Also, consider using 'transfer' instead of 'owner.transfer(this.balance)' for transferring funds."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 43,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-03",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 46008,
+      "finding": {
+        "lines": [
+          24,
+          30,
+          31
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `deposit` function has an access control vulnerability. The `assert` statement checks if the balance of the sender after depositing is greater than the original balance, but it does not prevent unauthorized users from calling this function. Anyone can call `deposit`, potentially leading to unint",
+        "recommendation": "To mitigate this issue, consider using access control modifiers like `private` or `internal` for functions that should only be accessible within the contract. In this case, ensure that the `deposit` function is only callable by the contract creator."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 44,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-04",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 30891,
+      "finding": {
+        "lines": [
+          16,
+          20
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract is vulnerable to integer overflow due to the subtraction operation in line 23. The 'count' variable is decremented by 'input', which could lead to an underflow if 'input' is large enough. This can result in incorrect calculations and potential security issues.",
+        "recommendation": "To prevent this, consider using safer arithmetic operations or libraries that provide overflow protection. For instance, you could use SafeMath library from OpenZeppelin for safe arithmetic operations."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 45,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-05",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 22241,
+      "finding": {
+        "lines": [
+          16
+        ],
+        "category": "unchecked_low_level_calls",
+        "vulnerable": true,
+        "explanation": "The subtraction operation in line 16 might lead to an integer overflow if 'map[k]' is a large number and '-v' is not within the safe range for uint256.",
+        "recommendation": "Use safer arithmetic operations or libraries that handle potential overflows, such as SafeMath library."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 46,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-06",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 32427,
+      "finding": {
+        "lines": [
+          10
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract is vulnerable to integer overflow due to the lack of overflow check in the `balance += deposit;` statement. If a large enough value is deposited, it could cause an unexpected change in `balance` that might lead to unintended behavior or security issues.",
+        "recommendation": "To prevent this, use SafeMath library functions provided by OpenZeppelin or implement custom checks to ensure the sum of `balance` and `deposit` does not exceed the maximum value of a uint256."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 47,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-07",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 58287,
+      "finding": {
+        "lines": [
+          23,
+          40
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The 'CashOut' function is vulnerable to reentrancy attacks. An attacker can call this function and then use the 'call.value(_am)()' function to send Ether again before the first 'call' completes, potentially draining the contract's funds.",
+        "recommendation": "To prevent reentrancy, ensure that 'msg.value' is not modified after the external call. You can use checks-effects-interactions pattern or use 'transferEnabled' flag to control whether transfers are allowed during functions."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 48,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-08",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 43409,
+      "finding": {
+        "lines": [
+          24,
+          26
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The 'supportsToken' modifier in the Bank contract is a pure function that only checks if the address supports the token. It does not prevent reentrancy because it doesn't follow the 'checks-after-external-calls' pattern. An attacker can exploit this by calling the 'supportsToken' function in a loop,",
+        "recommendation": "Implement the 'reentrancyGuard' pattern or use 'checks-after-external-calls' to prevent reentrancy attacks. In this case, consider moving the token airdrop logic inside the 'supportsToken' function and making it non-payable."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 49,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-09",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 69420,
+      "finding": {
+        "lines": [
+          20
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The `CashOut` function transfers Ether directly to the recipient using `msg.sender.call.value(_am)()` without checking if the transfer has occurred before updating the sender's balance. This creates a reentrancy vulnerability as an attacker could potentially call `CashOut` again before the first tx.",
+        "recommendation": "To prevent this, use checks-effects-interactions pattern. First, check conditions (effects), then update state variables (effects), and finally make external calls (interactions). In this case, ensure that the sender has sufficient balance before calling `msg.sender.call.value(_am)()`."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 50,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-10",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 75931,
+      "finding": {
+        "lines": [
+          18
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The function 'makeOldFucks' uses the 'call' statement to execute external contract functions. However, it does not check if the called function is reentrant, which could lead to a potential attack via recursive calls.",
+        "recommendation": "To prevent reentrancy attacks, ensure that any external call is made within a single transaction or use checks-effects-interactions pattern. In this case, consider moving the 'fuck.call(bytes4(sha3("
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 51,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-11",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 98171,
+      "finding": {
+        "lines": [
+          12
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The contract 'Centra4' is vulnerable to reentrancy attacks due to the use of 'contract_address.call(...)'. The 'transfer' function is called recursively by an external contract, allowing the attacker to manipulate the state before the revert condition is triggered.",
+        "recommendation": "To prevent reentrancy attacks, ensure that functions that interact with external contracts do not call back into the same contract. Consider using 'doSafeTransferFrom' or similar safe transfer functions provided by ERC20 tokens, which include reentrancy protection mechanisms."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 52,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-12",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "invalid_response",
+      "latency_ms": 96405,
+      "finding": null,
+      "line_match": null,
+      "error": "Inconsistent category and prediction"
+    },
+    {
+      "id": 53,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-13",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 106935,
+      "finding": {
+        "lines": [
+          20
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The 'insertNnumbers' function modifies the 'array' length directly, which can be exploited by a reentrant attack. An attacker could call this function repeatedly and manipulate the 'numElements' before it's updated, leading to unintended array manipulation.",
+        "recommendation": "To prevent reentrancy attacks, consider using the Checks-Effects-Interactions pattern. Move the length update outside the loop and ensure that it happens after the state change is confirmed. Alternatively, use the 'transferControl' function from OpenZeppelin's SafeMath library to safely manage state"
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 54,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-14",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 97795,
+      "finding": {
+        "lines": [
+          23
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The contract is vulnerable to a denial-of-service attack via the 'bid' function. An attacker can send a transaction with an amount equal to or less than the current bid, causing the 'require(msg.value > currentBid);' condition to fail and preventing the execution of the 'currentFrontrunner = msg.发送者",
+        "recommendation": "To mitigate this issue, add a check to ensure that the bid amount is greater than the current bid before attempting to send Ether to the frontrunner."
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 55,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "granite3.3:2b",
+      "case_id": "SB-15",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 111524,
+      "finding": {
+        "lines": [
+          12
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The contract is vulnerable to reentrancy due to the use of 'send' function which initiates a transaction. An attacker could potentially exploit this by calling the 'refundAll' function and then using the 'receive' function in a child contract to call 'refundAll' again before the first 'send' has had",
+        "recommendation": "To prevent reentrancy, use checks-effects-interactions pattern. Move the 'send' transaction outside of the loop, ensuring that it's called before the loop starts. This way, even if the contract is reentered, the 'send' function won't be executed again."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 16,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "CTL-01",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 30576,
+      "finding": {
+        "lines": [
+          4,
+          7
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `curator` variable is public and immutable. This means that once it is set in the constructor, it cannot be changed. However, the `revise` function allows anyone to change the value of `revision`. This violates the principle of immutability.",
+        "recommendation": "Change the `curator` variable to private or internal so that it can only be accessed by the contract itself."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 17,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "CTL-02",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 42952,
+      "finding": {
+        "lines": [
+          5
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `add` function does not check if the addition would overflow. This can lead to a loss of precision or an incorrect total.",
+        "recommendation": "Add a check for overflow before updating the `total`. For example, use `uint256 memory newTotal = total + amount; require(newTotal <= total); total = newTotal;`."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 18,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "CTL-03",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 27800,
+      "finding": {
+        "lines": [
+          5
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `write` function allows anyone to modify the value stored for a specific account. This is an access control issue because it does not restrict access based on the sender's address.",
+        "recommendation": "To prevent this issue, you should add a check to ensure that only the sender of the transaction can call the `write` function. You can do this by using the `msg.sender` variable and comparing it to the expected sender."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 19,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "CTL-04",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 21914,
+      "finding": {
+        "lines": [
+          4
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `within` function does not check if the `lower` and `upper` values are within a valid range. This can lead to unexpected behavior if the `lower` value is greater than the `upper` value.",
+        "recommendation": "Add a check to ensure that `lower` is less than or equal to `upper`. If this condition is not met, revert the transaction."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 20,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "CTL-05",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 28917,
+      "finding": {
+        "lines": [
+          4,
+          6
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `register` function allows users to register a positive number of units. The `remove` function allows users to remove a number of units that is less than or equal to their current balance. However, there is no check to ensure that the user does not attempt to remove more units than they have. If",
+        "recommendation": "Add a check to ensure that the user does not attempt to remove more units than they have. For example, you can add a require statement in the `remove` function like this: require(units[msg.sender] >= amount);"
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 1,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-01",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 44048,
+      "finding": {
+        "lines": [
+          4,
+          5
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `withdrawAll` function is only callable by the owner. However, it does not check if the sender is the root address before transferring the balance to the sender. This allows any user with the `newOwner` function to withdraw all funds from the contract.",
+        "recommendation": "Add a check to ensure that the sender is the root address before transferring the balance to the sender."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 2,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-02",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 19893,
+      "finding": {
+        "lines": [
+          24,
+          27
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `withdraw` function does not require the sender to be the owner. This allows anyone to withdraw funds from the contract without proper authorization.",
+        "recommendation": "Add a modifier that checks if the caller is the owner before allowing withdrawals."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 3,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-03",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 25996,
+      "finding": {
+        "lines": [
+          24
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `deposit` function asserts that the balance of the sender is greater than or equal to the amount being deposited. However, this assertion can be bypassed by sending a very small value that is less than the current balance but still greater than zero.",
+        "recommendation": "Add a more robust check for the balance before allowing deposits."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 4,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-04",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 29085,
+      "finding": {
+        "lines": [
+          22
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The function `run` subtracts the input value from the `count` variable. If `initialized` is not set to 1, it will be overwritten with 1, leading to an arithmetic underflow if the input value is greater than or equal to the current `count`. This can lead to unexpected behavior and potentially loss of",
+        "recommendation": "Ensure that `initialized` is set to 1 before subtracting from `count`. If `initialized` is not set, it should be checked and set appropriately."
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 5,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-05",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 41941,
+      "finding": {
+        "lines": [
+          16
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The function `init` subtracts the value `v` from the key `k` in the mapping. This operation can lead to an overflow if `k` is very large and `v` is also very large, resulting in a negative number being stored in the mapping.",
+        "recommendation": "To prevent this issue, ensure that the values of `k` and `v` are within the valid range for the type of the key. For example, if `k` is an integer, you can use the modulo operator to wrap around when it exceeds the maximum value of the type."
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 6,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-06",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 25826,
+      "finding": {
+        "lines": [
+          14
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The addition operation in the `add` function can lead to overflow if the `deposit` parameter is very large. This can cause the balance to exceed the maximum value that can be stored in a uint256 variable.",
+        "recommendation": "To prevent overflow, you should use the safe addition operator (`+=`) instead of the simple addition operator (`+=`). The safe addition operator checks if the result will fit within the range of the data type and performs the operation only if it does. This prevents overflow by ensuring that the sum"
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 7,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-07",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 30548,
+      "finding": {
+        "lines": [
+          39,
+          40
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The CashOut function does not check if the amount to be withdrawn is less than or equal to the sender's balance before calling msg.sender.call.value(_am)(). This can lead to a denial of service attack by allowing the sender to withdraw more than they have.",
+        "recommendation": "Add a check to ensure that _am <= balances[msg.sender] before calling msg.sender.call.value(_am)()."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 8,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-08",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 37050,
+      "finding": {
+        "lines": [
+          19,
+          20
+        ],
+        "category": "reentrancy",
+        "vulnerable": true,
+        "explanation": "The `ModifierEntrancy` contract contains a reentrancy vulnerability due to the use of the `supportsToken` modifier in the `airDrop` function. The `supportsToken` modifier checks if the token balance is zero before allowing the `airDrop` function to execute, but it does not prevent reentrancy attacks",
+        "recommendation": "To mitigate this vulnerability, the `supportsToken` modifier should be modified to check for a higher threshold or use a different approach to ensure that the token balance is not zero before executing the `airDrop` function."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 9,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-09",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 34127,
+      "finding": {
+        "lines": [
+          28,
+          39
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `Deposit` function allows users to deposit funds. However, it does not check if the deposited amount is less than or equal to the user's balance before adding it to their account. This can lead to a situation where a user deposits more funds than they have available, which could result in an und",
+        "recommendation": "Add a check to ensure that the deposited amount is less than or equal to the user's balance before adding it to their account."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 10,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-10",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 44648,
+      "finding": {
+        "lines": [
+          17,
+          18
+        ],
+        "category": "unchecked_low_level_calls",
+        "vulnerable": true,
+        "explanation": "The `fuck.call(bytes4(sha3(\"giveBlockReward()\")))` line is using the `call` function to call a method on the `fuck` contract. This can lead to unexpected behavior if the `fuck` contract does not implement the `giveBlockReward()` method or if it has been modified to return different values.",
+        "recommendation": "To prevent this issue, you should use the `delegatecall` function instead of `call`. The `delegatecall` function allows you to call a method on another contract without modifying its state. You can also use the `fallback` function to handle unexpected calls."
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 11,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-11",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 40241,
+      "finding": {
+        "lines": [
+          19,
+          20
+        ],
+        "category": "unchecked_low_level_calls",
+        "vulnerable": true,
+        "explanation": "The contract calls the `register` function on the `contract_address` without checking if it is a valid address or if the function exists. This can lead to arbitrary code execution if the `register` function does not exist or if it accepts invalid arguments.",
+        "recommendation": "Add checks to ensure that the `contract_address` is a valid address and that the `register` function exists before calling it."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 12,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-12",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "invalid_response",
+      "latency_ms": 24066,
+      "finding": null,
+      "line_match": null,
+      "error": "Invalid explanation or negative finding"
+    },
+    {
+      "id": 13,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-13",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 44085,
+      "finding": {
+        "lines": [
+          20,
+          36
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `insertNnumbers` function does not check if the array is full before adding new elements. If the array is already at its maximum capacity, it will attempt to increase the length of the array by one more element, which can lead to an overflow and potentially crash the contract.",
+        "recommendation": "Add a check to see if the array is full before attempting to add new elements. If the array is full, revert or throw an error instead of trying to increase its size."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 14,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-14",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 26919,
+      "finding": {
+        "lines": [
+          19,
+          23
+        ],
+        "category": "unchecked_low_level_calls",
+        "vulnerable": true,
+        "explanation": "The `send` function is used to send Ether from the contract to another address. However, it does not check if the recipient's balance is sufficient before sending the Ether. This can lead to a denial of service attack if the recipient's balance is insufficient.",
+        "recommendation": "To prevent this issue, you should add a check to ensure that the recipient's balance is sufficient before sending the Ether. You can use the `transfer` function instead of `send`, which returns the number of Ether sent or zero if the transfer failed."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 15,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "qwen2.5-coder:1.5b",
+      "case_id": "SB-15",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 32570,
+      "finding": {
+        "lines": [
+          19,
+          23
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `require` statement in the `refundAll` function checks if the `send` method returns a value greater than zero. However, this check is not sufficient to prevent reentrancy attacks. Reentrancy occurs when an attacker can call a contract multiple times from within itself, potentially executing code",
+        "recommendation": "To prevent reentrancy attacks, use the `nonReentrant` modifier provided by OpenZeppelin or implement your own reentrancy protection mechanism."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 36,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "CTL-01",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "invalid_response",
+      "latency_ms": 28215,
+      "finding": null,
+      "line_match": null,
+      "error": "Inconsistent category and prediction"
+    },
+    {
+      "id": 37,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "CTL-02",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 21648,
+      "finding": {
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The `total` variable is incremented using the `+` operator, which performs arithmetic operations. This could potentially overflow if the value exceeds 2^256 - 1.",
+        "recommendation": "Consider using a safer data type such as `uint256[]` or `bytes` to store tallies."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 38,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "CTL-03",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 20982,
+      "finding": {
+        "lines": [
+          4,
+          5
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The contract uses a mapping to store data. However, the write function does not check if the sender has access to the key before writing it. This could lead to unauthorized modifications of the stored data.",
+        "recommendation": "To prevent this issue, consider adding an access control mechanism to ensure that only authorized accounts can modify the stored data."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 39,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "CTL-04",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 25896,
+      "finding": {
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The require statement is missing a condition to ensure the value is within the specified range. This can lead to unexpected behavior or errors if the lower and upper bounds are not correctly defined.",
+        "recommendation": "Ensure that the require statement includes a condition checking whether the value is within the specified range (lower <= value <= upper)."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 40,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "CTL-05",
+      "repetition": 1,
+      "expected_category": "none",
+      "status": "ok",
+      "latency_ms": 18330,
+      "finding": {
+        "lines": [
+          4
+        ],
+        "category": "access_control",
+        "vulnerable": true,
+        "explanation": "The `require` statement in line 4 is missing a condition to check if the value of units[msg.sender] is zero before attempting to update it.",
+        "recommendation": "Add a condition to check for zero values before updating units[msg.sender]."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 21,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-01",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 112174,
+      "finding": {
+        "lines": [
+          48,
+          49
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The `deleteOwner` function does not check if the owner is root. This could lead to a denial of service attack where an attacker can delete all owners and transfer funds.",
+        "recommendation": "Check for any potential vulnerabilities in your code and ensure that functions like `deleteOwner` are properly checked before allowing them to be called."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 22,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-02",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 28401,
+      "finding": {
+        "lines": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The `owner` variable is not initialized before being used in the `onlyowner` modifier. This can lead to unexpected behavior and denial of service attacks.",
+        "recommendation": "Initialize the `owner` variable with a valid address before using it in the `onlyowner` modifier."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 23,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-03",
+      "repetition": 1,
+      "expected_category": "access_control",
+      "status": "ok",
+      "latency_ms": 39888,
+      "finding": {
+        "lines": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The `migrateTo` function transfers the entire balance of the contract to the specified address without any checks. This can lead to a denial-of-service attack if an attacker controls the destination address.",
+        "recommendation": "Prevent this by adding checks in the `migrateTo` function, such as verifying that the destination address is not the same as the creator or another malicious address."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 24,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-04",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "invalid_response",
+      "latency_ms": 9170,
+      "finding": null,
+      "line_match": null,
+      "error": "Invalid explanation or negative finding"
+    },
+    {
+      "id": 25,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-05",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 104563,
+      "finding": {
+        "lines": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract uses a mapping to store values. However, the subtraction operation in line 17 performs integer arithmetic on uint256 operands, which can lead to overflows if the result exceeds the maximum value that can be represented by an uint256.",
+        "recommendation": "To prevent potential overflow issues, consider using a different data structure or library for storing values."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 26,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-06",
+      "repetition": 1,
+      "expected_category": "arithmetic",
+      "status": "ok",
+      "latency_ms": 60505,
+      "finding": {
+        "lines": [
+          12
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract uses the uint data type which can overflow when exceeding 2^32-1. This could lead to unexpected behavior or errors.",
+        "recommendation": "Consider using the BigUint.js library for more precise arithmetic operations."
+      },
+      "line_match": false,
+      "error": null
+    },
+    {
+      "id": 27,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-07",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 40854,
+      "finding": {
+        "lines": [],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The CashOut function does not check if the sender has sufficient funds before performing a transfer. This could potentially lead to an attacker withdrawing more tokens than they have.",
+        "recommendation": "Check for potential denial-of-service attacks by ensuring that the CashOut function checks if the sender has sufficient funds before performing a transfer."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 28,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-08",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 37351,
+      "finding": {
+        "lines": [
+          15,
+          26
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The `ModifierEntrancy` contract has a vulnerability that can be exploited to call the `airDrop()` function without any authorization. The issue lies in the `supportsToken()` and `hasNoBalance()` modifiers which do not perform any checks on the caller's address.",
+        "recommendation": "To prevent this denial of service attack, ensure that only authorized addresses are allowed to call the `airDrop()` function by adding appropriate checks in the `ModifierEntrancy` contract."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 29,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-09",
+      "repetition": 1,
+      "expected_category": "reentrancy",
+      "status": "ok",
+      "latency_ms": 45531,
+      "finding": {
+        "lines": [
+          13,
+          28,
+          39,
+          40,
+          41,
+          42,
+          45,
+          46
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The CashOut function does not check if the sender has sufficient funds before performing a cash-out operation. This could lead to an unauthorized transfer of funds.",
+        "recommendation": "Check the CashOut function for potential denial-of-service vulnerabilities and ensure that it properly checks for sufficient funds before executing a transaction."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 30,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-10",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 34916,
+      "finding": {
+        "lines": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract uses the `call` function to make a call to another contract. This can lead to an arithmetic overflow if the number of calls exceeds the maximum value that can be represented by the `uint32` data type.",
+        "recommendation": "To prevent this issue, consider using a larger data type or implementing a more robust method for handling large numbers."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 31,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-11",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "ok",
+      "latency_ms": 28534,
+      "finding": {
+        "lines": [
+          19,
+          20
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract attempts to perform an arithmetic operation on the address of a contract. This is not allowed in Solidity and can lead to unexpected behavior or even denial-of-service attacks.",
+        "recommendation": "Avoid performing arithmetic operations on addresses in your contracts, as they are not valid types."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 32,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-12",
+      "repetition": 1,
+      "expected_category": "unchecked_low_level_calls",
+      "status": "invalid_response",
+      "latency_ms": 10411,
+      "finding": null,
+      "line_match": null,
+      "error": "Invalid explanation or negative finding"
+    },
+    {
+      "id": 33,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-13",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 29024,
+      "finding": {
+        "lines": [
+          13,
+          22,
+          28,
+          35,
+          40,
+          42,
+          43,
+          44
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The contract has a large array that can be accessed and modified by anyone. This could potentially lead to denial of service attacks.",
+        "recommendation": "Consider reducing the size of the array or using more secure data structures."
+      },
+      "line_match": true,
+      "error": null
+    },
+    {
+      "id": 34,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-14",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 33523,
+      "finding": {
+        "lines": [
+          16,
+          17,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "category": "arithmetic",
+        "vulnerable": true,
+        "explanation": "The contract uses arithmetic operations to update the current frontrunner and bid amount. The require statement checks if the sender has sufficient funds for the bid, but it does not check if the sender can actually send the funds back to themselves.",
+        "recommendation": "To prevent this vulnerability, ensure that the sender cannot send funds back to themselves by implementing a more secure transfer mechanism."
+      },
+      "line_match": null,
+      "error": null
+    },
+    {
+      "id": 35,
+      "campaign": "978e6958-c507-42f2-9f7c-1d3ac2294354",
+      "model": "smollm2:1.7b",
+      "case_id": "SB-15",
+      "repetition": 1,
+      "expected_category": "denial_of_service",
+      "status": "ok",
+      "latency_ms": 25474,
+      "finding": {
+        "lines": [
+          13
+        ],
+        "category": "denial_of_service",
+        "vulnerable": true,
+        "explanation": "The contract uses a loop to send refunds to multiple addresses. This can cause the contract to consume excessive gas and potentially lead to denial-of-service attacks.",
+        "recommendation": "Consider using a more efficient approach, such as sending all refunds in one transaction or using a single address for all refunds."
+      },
+      "line_match": false,
+      "error": null
+    }
+  ]
+}

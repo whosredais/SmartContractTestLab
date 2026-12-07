@@ -1,0 +1,7 @@
+__pycache__/
+runs/
+*.sqlite3
+.env
+.venv/
+corpus/cache/
+.metabase-demo.json

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1115">
+  <title>SmartContractTestLab · Solidity Audit Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css?v=3">
+  <script defer src="/assets/studio.js?v=4"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#audit"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>SmartContract<span class="brand-accent">TestLab</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#audit" data-nav="audit" aria-current="page">Audit</a>
+        <a href="#benchmark" data-nav="benchmark">Benchmark</a>
+        <a href="#history" data-nav="history">History</a>
+      </nav>
+      <div class="local"><span class="led" aria-hidden="true"></span> Local analysis</div>
+    </div>
+  </header>
+  <main id="content" class="shell" tabindex="-1">
+    <div id="view-audit" data-view="audit">
+      <header class="hero">
+        <div class="hero-guide"><span class="chain-mark" aria-hidden="true">◇</span> Solidity workspace</div>
+        <h1>Audit a contract</h1>
+        <p>Import or paste Solidity code and compare what each model flags.</p>
+      </header>
+      <form id="audit-form" class="workbench">
+        <section class="surface editor-panel" aria-labelledby="editor-title">
+          <header class="panel-heading"><div><h2 id="editor-title">Source code</h2><p>Paste your contract or import a .sol file.</p></div>
+            <div class="actions"><button type="button" class="button minor" id="load-example">Load example</button>
+            <button type="button" class="button" id="import-button"><span aria-hidden="true">↑</span> Import .sol</button><input type="file" id="file-input" accept=".sol" hidden></div>
+          </header>
+          <div id="editor-wrapper" class="editor">
+            <div class="editor-toolbar"><label for="filename"><span aria-hidden="true">◇</span> <span class="sr-only">Filename</span></label><input id="filename" type="text" value="Contract.sol" maxlength="100" spellcheck="false" aria-label="Solidity filename"><span class="editor-type">SOLIDITY</span></div>
+            <div class="code-entry"><div id="gutter" class="gutter" aria-hidden="true">1</div>
+              <textarea id="source" wrap="off" placeholder="// Paste your Solidity code here" spellcheck="false" autocapitalize="off" aria-label="Solidity source code" aria-describedby="source-count"></textarea>
+            </div>
+            <div class="editor-foot"><span id="source-count"></span><span>UTF-8</span></div>
+          </div>
+        </section>
+        <aside class="surface model-panel" aria-labelledby="models-title">
+          <div><h2 id="models-title">Models to compare</h2><p>Select one or more Ollama models.</p></div>
+          <fieldset class="model-options"><legend class="sr-only">Ollama models</legend>
+            <label><span class="model-icon qwen" aria-hidden="true">Q</span><span class="model-label">Qwen 2.5 Coder<small>1.5 billion parameters</small></span><input type="checkbox" name="model" value="qwen2.5-coder:1.5b" checked></label>
+            <label><span class="model-icon smol" aria-hidden="true">S</span><span class="model-label">SmolLM2<small>1.7 billion parameters</small></span><input type="checkbox" name="model" value="smollm2:1.7b" checked></label>
+            <label><span class="model-icon granite" aria-hidden="true">G</span><span class="model-label">Granite 3.3<small>2 billion parameters</small></span><input type="checkbox" name="model" value="granite3.3:2b" checked></label>
+          </fieldset>
+          <button type="submit" class="button primary" id="submit-audit">Run audit <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="audit-status" role="status">Source code and results are saved in local history.</p>
+        </aside>
+      </form>
+      <section id="audit-results" aria-labelledby="result-heading" hidden>
+        <header class="section-heading"><div><h2 id="result-heading">Audit results</h2><p id="result-meta"></p></div><button class="button" id="audit-export" type="button" disabled>↓ Export JSON</button></header>
+        <div class="progress-wrap" id="audit-progress" hidden><div><span id="audit-progress-label" role="status"></span><span id="audit-progress-count"></span></div><progress id="audit-progress-bar" aria-labelledby="audit-progress-label" value="0" max="3"></progress></div>
+        <div id="consensus" class="consensus" role="status"></div>
+        <div id="model-results" class="results-grid"></div>
+        <section class="surface inspector" id="fix-preview" aria-labelledby="fix-title" hidden>
+          <header class="panel-heading"><div><h2 id="fix-title">Proposed fix</h2><p id="fix-summary"></p></div><div class="actions" id="fix-actions"></div></header>
+          <p id="fix-feedback" class="form-note" role="status"></p>
+          <div id="fix-comparison" class="fix-comparison"></div>
+        </section>
+        <section class="surface inspector" aria-labelledby="inspector-title" id="source-inspector" hidden>
+          <header class="panel-heading"><div><h2 id="inspector-title">Flagged lines by model</h2><p>Each panel highlights only the lines flagged by that model.</p></div></header>
+          <div id="source-panels" class="source-panels"></div>
+        </section>
+      </section>
+    </div>
+    <div id="view-benchmark" data-view="benchmark" hidden>
+      <header class="hero"><div class="hero-guide"><span class="chain-mark" aria-hidden="true">◇</span> SmartBugs dataset</div><h1>Model benchmark</h1><p>Compare predictions with reference labels for 15 vulnerable contracts and 5 controls.</p></header>
+      <section class="surface"><header class="panel-heading"><div><h2>Benchmark run</h2><p id="caption" role="status"></p></div><div class="actions"><button type="button" class="button" id="refresh">Refresh</button><a class="button" id="export" hidden>↓ Export JSON</a></div></header><select id="campaign" aria-label="Selected benchmark run"></select></section>
+      <section id="metrics" class="surface" hidden><h2>Results by model</h2><div class="table-scroll"><table id="score"></table></div><p class="small-note">The confusion matrix and F1 use valid responses. Overall and category recall count errors as missed cases.</p></section>
+      <section id="families" class="surface" hidden><h2>Detection by category</h2><div class="results-grid" id="bars"></div></section>
+      <section id="detail" class="surface" hidden><h2>Trial details</h2><div class="table-scroll"><table id="attempts"></table></div></section>
+      <section class="surface"><header class="panel-heading"><div><h2>Run a local benchmark</h2><p>Scores are calculated against the dataset’s reference labels.</p></div></header>
+        <form id="start-form"><fieldset class="pilot-options"><legend class="sr-only">Benchmark settings</legend>
+          <label><input type="checkbox" name="model" value="qwen2.5-coder:1.5b" checked> Qwen 2.5 Coder</label>
+          <label><input type="checkbox" name="model" value="smollm2:1.7b" checked> SmolLM2</label>
+          <label><input type="checkbox" name="model" value="granite3.3:2b" checked> Granite 3.3</label>
+          <label><input type="checkbox" name="pilot"> Quick run on two contracts</label>
+        </fieldset><button type="submit" class="button primary" id="launch">Run benchmark</button> <p id="launch-status" role="status" class="form-note"></p></form>
+      </section>
+    </div>
+    <div id="view-history" data-view="history" hidden>
+      <header class="hero"><div class="hero-guide"><span class="chain-mark" aria-hidden="true">◇</span> Personal audits</div><h1>History</h1><p>Reopen previously audited contracts and their saved results.</p></header>
+      <section class="surface"><header class="panel-heading"><div><h2>Audited contracts</h2><p id="history-caption" role="status"></p></div><div class="actions"><button class="button" type="button" id="refresh-history">Refresh</button><a class="button primary" href="#audit">New audit</a></div></header><div id="history-list" class="history-list"></div></section>
+    </div>
+    <footer class="footer"><span>SmartContractTestLab</span><div><a href="/docs">API documentation</a><a href="/api/corpus">Dataset and annotations</a><a href="http://127.0.0.1:8767/dashboard/2">Metabase</a></div></footer>
+  </main>
+</body>
+</html>

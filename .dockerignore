@@ -1,0 +1,10 @@
+**
+!Dockerfile.audit
+!requirements-audit.txt
+!auditbench.py
+!audit_api.py
+!personal_audit.py
+!restore_results.py
+!dashboard.html
+!assets/
+!assets/**

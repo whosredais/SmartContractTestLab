@@ -1,0 +1,25 @@
+{
+  "ollama": "0.15.4",
+  "models": [
+    {
+      "id": "smollm2:1.7b",
+      "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4"
+    },
+    {
+      "id": "granite3.3:2b",
+      "digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947"
+    },
+    {
+      "id": "qwen2.5-coder:1.5b",
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668"
+    }
+  ],
+  "generation": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 380,
+    "concurrency": 1
+  },
+  "forge_for_controls": "1.5.1-stable",
+  "solc_for_controls": "0.8.24+commit.e11b9ed9"
+}
